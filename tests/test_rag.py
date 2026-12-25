@@ -1,4 +1,4 @@
-from rag import DocumentQA, chunk_text
+from document_qa import DocumentQA, chunk_text
 
 DOC = ("Cats are small domestic animals. Dogs are loyal animals. "
        "Python is a programming language used for AI. " * 5)

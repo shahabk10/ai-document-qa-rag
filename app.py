@@ -1,39 +1,7 @@
-"""FastAPI service for AI Document Q&A.
+"""Backward-compatible entry point. Canonical app: src/document_qa/api.py
 
 Run: uvicorn app:app --reload
-Then POST /documents {"text": "...", "source": "notes"} and
-POST /ask {"question": "..."}.
 """
-from fastapi import FastAPI
-from pydantic import BaseModel
-
-from rag import DocumentQA
-
-app = FastAPI(title="AI Document Q&A (RAG)")
-qa = DocumentQA()
-
-
-class DocumentIn(BaseModel):
-    text: str
-    source: str = "document"
-
-
-class QuestionIn(BaseModel):
-    question: str
-    top_k: int = 3
-
-
-@app.post("/documents")
-def add_document(doc: DocumentIn):
-    added = qa.add_document(doc.text, doc.source)
-    return {"chunks_added": added, "total_chunks": len(qa.chunks)}
-
-
-@app.post("/ask")
-def ask(q: QuestionIn):
-    return qa.answer(q.question, q.top_k)
-
-
-@app.get("/health")
-def health():
-    return {"status": "ok", "chunks": len(qa.chunks)}
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
+from document_qa.api import app  # noqa: E402,F401

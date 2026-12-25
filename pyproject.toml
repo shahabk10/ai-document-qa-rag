@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-document-qa-rag"
+version = "1.0.0"
+description = "Retrieval-augmented document Q&A with sources — no API key needed for the retrieval core"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shahab Ullah Khattak" }]
+dependencies = ["scikit-learn", "fastapi", "uvicorn", "pydantic"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
