@@ -23,7 +23,7 @@ fluent generation, or swap TF-IDF for embeddings + a vector database.
 - ✅ Extractive answers with **source chunks and a confidence score**
 - 🚫 Honest fallback — if nothing matches, it says so instead of inventing
 - ⚡ FastAPI service with `/documents`, `/ask` and `/health` endpoints
-- 🧪 Unit + API tests, CI on every push
+- 🧪 Unit + API tests (pytest)
 
 ## How it works
 1. **Chunking** — documents are split into overlapping chunks.
@@ -84,7 +84,7 @@ and the HTTP API.
 ├── examples/            # CLI demo + sample document
 ├── docs/                # architecture, API reference, usage guide
 ├── assets/              # diagrams
-├── .github/             # CI workflow, issue/PR templates
+├── .github/             # issue/PR templates
 ├── app.py / demo.py / rag.py   # backward-compatible entry points
 ├── pyproject.toml · requirements.txt · LICENSE · CHANGELOG.md
 └── README.md

@@ -7,7 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - Professional repository restructure: core code moved to `src/document_qa/`
   (`rag.py`, `api.py`), examples in `examples/`, docs in `docs/`,
-  architecture diagram in `assets/`, CI workflow, issue/PR templates.
+  architecture diagram in `assets/`, issue/PR templates.
 - Root `app.py`, `demo.py` and `rag.py` kept as backward-compatible shims,
   so existing commands keep working unchanged.
 
